@@ -71,8 +71,10 @@ h1, h2, h3, p {
 .phone-viewport {
   min-height: 100dvh;
   display: flex;
-  justify-content: center;
-  padding: 14px 12px 24px;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 14px 12px 36px;
 }
 
 .phone-app {
@@ -1051,6 +1053,179 @@ h1, h2, h3, p {
 
   .ws-ground-strip {
     height: 16px;
+  }
+}
+
+/* ---- Three-Month Social Media Content Plan ---- */
+.social-plan-wrap {
+  width: 100%;
+  max-width: 780px;
+}
+
+.social-plan-card {
+  background: #f9f5ec;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(35, 38, 36, 0.14);
+  box-shadow: var(--shadow-md);
+  color: #242624;
+}
+
+.sp-ethio-border {
+  height: 14px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #1f8f4e 0 22px,
+    #f2c429 22px 44px,
+    #dc3b2f 44px 66px
+  );
+}
+
+.sp-inner {
+  padding: 28px 34px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sp-header h1 {
+  font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+  font-weight: 800;
+  color: #a13a26;
+  line-height: 1.18;
+}
+
+.sp-project {
+  margin-top: 6px;
+  font-size: 1rem;
+  color: #242624;
+}
+
+.sp-meta {
+  margin-top: 3px;
+  font-size: 0.84rem;
+  color: #5b605c;
+}
+
+.sp-callout {
+  background: #9f3825;
+  color: #fffdf8;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.48;
+  padding: 14px 18px;
+  border-radius: 6px;
+}
+
+.sp-callout-end {
+  text-align: center;
+  margin-top: 4px;
+}
+
+.sp-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sp-section h2 {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #a13a26;
+  margin-top: 4px;
+}
+
+.sp-section h3 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #1f2220;
+  margin-top: 8px;
+}
+
+.sp-section p,
+.sp-section li {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #2c2f2d;
+}
+
+.sp-section ul,
+.sp-section ol {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sp-note {
+  margin-top: 2px;
+}
+
+.sp-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #d4d8d2;
+  border-radius: 4px;
+}
+
+.sp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  background: #fbfaf5;
+}
+
+.sp-table th {
+  background: #dfe7ef;
+  color: #1f2422;
+  font-weight: 800;
+  text-align: left;
+  padding: 9px 11px;
+  border-bottom: 1px solid #cfd6d2;
+}
+
+.sp-table td {
+  padding: 8px 11px;
+  border-top: 1px solid #e1e4de;
+  vertical-align: top;
+  color: #2b2e2c;
+}
+
+.sp-table tbody tr:nth-child(even) td {
+  background: #f3f0e7;
+}
+
+.sp-table-weeks th:first-child,
+.sp-table-weeks td:first-child {
+  width: 64px;
+  font-weight: 700;
+}
+
+.sp-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.82rem;
+  color: #3a3f3c;
+  padding: 4px 2px 6px;
+}
+
+.sp-caption-am {
+  font-weight: 600;
+  color: #1f2321;
+}
+
+@media (max-width: 600px) {
+  .sp-inner {
+    padding: 20px 16px 24px;
+  }
+
+  .sp-table th,
+  .sp-table td {
+    padding: 7px 8px;
+    font-size: 0.78rem;
   }
 }
 

@@ -4,6 +4,7 @@ import { ClothingGamePage, type GamePhaseIndex } from './components/ClothingGame
 import { LearningPage } from './components/LearningPage';
 import { VideoPage } from './components/VideoPage';
 import { PrintablePage } from './components/PrintablePage';
+import { SocialMediaPlan } from './components/SocialMediaPlan';
 
 export function App() {
   const [tab, setTab] = useState<AppTab>('games');
@@ -47,6 +48,8 @@ export function App() {
 
         {tab === 'print' && <PrintablePage />}
       </div>
+
+      {tab !== 'print' && <SocialMediaPlan />}
     </div>
   );
 }
