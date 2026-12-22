@@ -769,337 +769,221 @@ h1, h2, h3, p {
 
 .print-cta-btn {
   width: auto;
-  min-width: 210px;
+  min-width: 195px;
   flex-shrink: 0;
 }
 
-.print-sheet {
-  background: #ffffff;
-  color: #232624;
-  border: 1.5px solid rgba(35, 38, 36, 0.16);
-  border-radius: 14px;
-  padding: 22px;
-  box-shadow: var(--shadow-md);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.sheet-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 10px;
-  border-bottom: 3px solid var(--forest);
-}
-
-.sheet-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.sheet-brand h2 {
-  font-size: 1.16rem;
-  font-weight: 800;
-  color: var(--forest-deep);
-}
-
-.sheet-brand span {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--charcoal-muted);
-}
-
-.sheet-name-line {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--charcoal);
-  white-space: nowrap;
-}
-
-.sheet-cut-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1.5px dashed var(--earth);
-  color: var(--earth);
-}
-
-.sheet-instructions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.84rem;
-  font-weight: 700;
-  background: #f5f2ea;
-  border: 1.5px dashed var(--forest);
-  border-radius: 10px;
-  padding: 8px 12px;
-  color: var(--forest-deep);
-}
-
-.dolls-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-}
-
-.doll-cutout-card {
-  position: relative;
-  border: 2.2px dashed #6b726e;
-  border-radius: 18px;
-  padding: 16px 12px 14px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  background: #ffffff;
-}
-
-.cut-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.88rem;
-  font-weight: 800;
-  color: var(--forest-deep);
-  background: var(--forest-tint);
-  padding: 3px 12px;
-  border-radius: 999px;
-}
-
-.doll-svg-box {
-  height: 360px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.fold-stand-tab {
-  width: 82%;
-  text-align: center;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--charcoal-muted);
-  border-top: 2px dotted #6b726e;
-  border-left: 2px dashed #6b726e;
-  border-right: 2px dashed #6b726e;
-  border-bottom: 2px dashed #6b726e;
-  padding: 6px 4px;
-  border-radius: 0 0 8px 8px;
-  background: #faf9f5;
-}
-
-.sheet-steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-top: 4px;
-}
-
-.sheet-steps > div {
-  background: #f6f3ec;
-  border: 1px solid rgba(35, 38, 36, 0.12);
-  border-radius: 10px;
-  padding: 9px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.sheet-steps strong {
-  font-size: 0.82rem;
-  color: var(--forest-deep);
-}
-
-.sheet-steps span {
-  font-size: 0.74rem;
-  color: var(--charcoal-muted);
-  line-height: 1.35;
-}
-
-.cutout-wardrobe-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.garment-cutout-card {
-  position: relative;
-  border: 2px dashed #6b726e;
-  border-radius: 14px;
-  padding: 14px 10px 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 4px;
-  background: #ffffff;
-}
-
-.glue-tab {
-  font-size: 0.62rem;
-  font-weight: 700;
-  color: var(--charcoal-muted);
-  border: 1px dotted #8a908c;
-  border-radius: 4px;
-  padding: 1px 8px;
-  background: #faf9f5;
-}
-
-.garment-svg-box {
-  height: 92px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.garment-svg-box svg {
-  width: auto;
-  height: 86px;
-  max-width: 96%;
-}
-
-.garment-cutout-name {
-  font-size: 0.9rem;
-  font-weight: 800;
-  color: var(--charcoal);
-}
-
-.garment-cutout-desc {
-  font-size: 0.72rem;
-  color: var(--charcoal-muted);
-}
-
-.weather-cards-print-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-.weather-print-card {
-  border: 2px dashed #6b726e;
-  border-radius: 12px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  background: #ffffff;
-}
-
-.weather-print-scene {
-  position: relative;
-  height: 112px;
-  overflow: hidden;
-  border-bottom: 1px solid rgba(35, 38, 36, 0.14);
-}
-
-.weather-print-badge {
-  position: absolute;
-  top: 7px;
-  left: 7px;
-  background: rgba(255, 253, 248, 0.95);
-  color: var(--forest-deep);
-  font-size: 0.74rem;
-  font-weight: 800;
-  padding: 2px 9px;
-  border-radius: 999px;
-  border: 1px solid rgba(31, 78, 61, 0.25);
-}
-
-.weather-print-temp {
-  position: absolute;
-  top: 6px;
-  right: 7px;
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  background: rgba(255, 253, 248, 0.95);
-  border-radius: 999px;
-  padding: 2px 7px 2px 4px;
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: var(--charcoal);
-  border: 1px solid rgba(35, 38, 36, 0.14);
-}
-
-.weather-print-temp svg {
-  height: 28px;
-  width: auto;
-}
-
-.weather-print-body {
-  padding: 8px 10px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.weather-print-body h3 {
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: var(--forest-deep);
-}
-
-.weather-print-body p {
-  font-size: 0.68rem;
-  color: var(--charcoal-muted);
-}
-
-.weather-print-checks {
+.print-toolbar-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 2px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
 }
 
-.print-check-pill {
-  font-size: 0.66rem;
+.ws-toggle-group {
+  display: inline-flex;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.ws-toggle-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 11px;
+  border-radius: 9px;
+  font-size: 0.78rem;
   font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 5px;
-  border: 1px solid rgba(35, 38, 36, 0.28);
-  color: var(--charcoal);
-  background: #fdfcf9;
+  color: var(--charcoal-muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.answer-key-strip {
-  margin-top: 4px;
-  padding: 7px 10px;
-  border-top: 1.5px dotted #7f8682;
-  font-size: 0.64rem;
-  line-height: 1.4;
-  color: var(--charcoal-muted);
+.ws-toggle-btn.active {
+  background: var(--forest);
+  color: #fffdf8;
+}
+
+/* ---- Kid Worksheet Printable Sheet (matches uploaded PDF style) ---- */
+.ws-sheet {
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1.5px solid rgba(35, 38, 36, 0.14);
+  box-shadow: var(--shadow-md);
+}
+
+.ws-ethio-border {
+  height: 18px;
+  width: 100%;
+  flex-shrink: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #1f8f4e 0 26px,
+    #f2c429 26px 52px,
+    #dc3b2f 52px 78px
+  );
+}
+
+.ws-banner {
+  position: relative;
+  height: 23.5%;
+  width: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.ws-snow-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ws-banner-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 18% 36% 46%;
+  align-items: flex-end;
+  padding: 16px 26px 0;
+}
+
+.ws-thermo-col {
+  height: 92%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding-bottom: 4px;
+}
+
+.ws-thermo-col svg {
+  height: 100%;
+  width: auto;
+}
+
+.ws-char-col {
+  height: 94%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.ws-char-col svg {
+  height: 100%;
+  width: auto;
+}
+
+.ws-icon-col {
+  height: 94%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 10px;
+}
+
+.ws-weather-icon {
+  height: 88%;
+  max-height: 175px;
+  width: auto;
+}
+
+.ws-ground-strip {
+  height: 28px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.ws-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 30px 24px;
+  gap: 18px;
+  min-height: 0;
+}
+
+.ws-title {
+  text-align: center;
+  font-size: clamp(1.1rem, 2.5vw, 1.65rem);
+  font-weight: 800;
+  color: #161817;
+  letter-spacing: -0.01em;
+}
+
+.ws-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 16px;
+  min-height: 0;
+}
+
+.ws-card {
+  background: #ffffff;
+  border: 2.2px dashed #939da6;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ws-card svg {
+  width: 82%;
+  height: 82%;
+  max-width: 100%;
+  max-height: 100%;
 }
 
 @media (max-width: 640px) {
-  .dolls-grid,
-  .sheet-steps,
-  .weather-cards-print-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .sheet-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
   .print-cta-btn {
     width: 100%;
   }
+
+  .ws-banner-inner {
+    padding: 8px 12px 0;
+  }
+
+  .ws-body {
+    padding: 12px 12px 14px;
+    gap: 10px;
+  }
+
+  .ws-grid {
+    gap: 7px;
+  }
+
+  .ws-card {
+    border-width: 1.5px;
+    border-radius: 10px;
+    padding: 6px;
+  }
+
+  .ws-ethio-border {
+    height: 11px;
+  }
+
+  .ws-ground-strip {
+    height: 16px;
+  }
 }
 
-/* ---- Exact A4 Print Output ---- */
+/* ---- Exact Edge-to-Edge A4 Print Output ---- */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 9mm;
+    margin: 0;
   }
 
   * {
@@ -1109,9 +993,10 @@ h1, h2, h3, p {
 
   html,
   body {
-    background: #ffffff !important;
+    width: 210mm !important;
     margin: 0 !important;
     padding: 0 !important;
+    background: #ffffff !important;
   }
 
   .no-print {
@@ -1123,73 +1008,63 @@ h1, h2, h3, p {
   .phone-app.wide-print,
   .print-page-wrap {
     display: block !important;
-    width: 100% !important;
+    width: 210mm !important;
     max-width: none !important;
     padding: 0 !important;
     margin: 0 !important;
   }
 
-  .print-sheet {
+  .ws-sheet {
+    width: 210mm !important;
+    height: 296.5mm !important;
+    aspect-ratio: auto !important;
     border: none !important;
-    box-shadow: none !important;
     border-radius: 0 !important;
-    padding: 0 !important;
+    box-shadow: none !important;
     margin: 0 !important;
-    min-height: 274mm;
     break-after: page;
     page-break-after: always;
-    gap: 10px !important;
   }
 
-  .print-sheet:last-child {
+  .ws-sheet:last-child {
     break-after: auto;
     page-break-after: auto;
   }
 
-  .dolls-grid {
-    grid-template-columns: 1fr 1fr !important;
-    gap: 5mm !important;
+  .ws-ethio-border {
+    height: 5.5mm !important;
   }
 
-  .sheet-steps {
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 3mm !important;
+  .ws-ground-strip {
+    height: 7.5mm !important;
   }
 
-  .doll-svg-box {
-    height: 150mm !important;
+  .ws-banner {
+    height: 70mm !important;
   }
 
-  .garment-svg-box {
-    height: 29mm !important;
+  .ws-banner-inner {
+    padding: 5mm 10mm 0 !important;
   }
 
-  .garment-svg-box svg {
-    height: 27mm !important;
+  .ws-body {
+    padding: 8mm 10mm 9mm !important;
+    gap: 6mm !important;
   }
 
-  .cutout-wardrobe-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 4mm !important;
+  .ws-title {
+    font-size: 21pt !important;
   }
 
-  .garment-cutout-card {
-    padding: 2.5mm 3mm !important;
+  .ws-grid {
+    gap: 4.5mm !important;
+  }
+
+  .ws-card {
+    border-width: 1.8pt !important;
+    border-radius: 5mm !important;
+    padding: 3.5mm !important;
     break-inside: avoid;
     page-break-inside: avoid;
-  }
-
-  .weather-cards-print-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 4mm !important;
-  }
-
-  .weather-print-card {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .weather-print-scene {
-    height: 36mm !important;
   }
 }

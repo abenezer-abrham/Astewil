@@ -14,11 +14,9 @@ https://abenezer-abrham.github.io/Astewil/
   4. **ፀሐይ (28°C)** — Sunny Ethiopian neighborhood (`ቲሸርት`, `ባርኔጣ`, `ሳንዳል`, `መነጽር`, `የውሃ ጠርሙስ`)
   5. **ቆላ (34°C)** — Hot Rift Valley midday (`ቲሸርት`, `ካፕ`, `ሳንዳል`, `ጃንጥላ`, `የውሃ ጠርሙስ`)
   6. **ምሽት (10°C)** — Cold, windy & rainy highland dusk (`ሹራብ`, `ካፖርት`, `ስካርፍ`, `ጓንት`, `የዝናብ ቦት`, `ጃንጥላ`)
-- **Printable A4 Cut-Out Paper-Doll Version (`ማተሚያ`):**
-  - Page 1: **ሰላም** and **ዳዊት** base paper dolls with scissors cut lines & fold-to-stand tabs
-  - Page 2–3: All **20 Habesha-styled clothing & accessory cutouts** with glue/fold tabs
-  - Page 4: **6 weather scene cards** with thermometer, matching checkboxes, and a parent/teacher answer key
-  - Click **`አትም / PDF አስቀምጥ`** to print directly or save as PDF
+- **Printable A4 Worksheet (`ማተሚያ`):**
+  - Clean full-bleed A4 **“circle the right clothes”** worksheets (`ለብርድ ቀን የሚሆኑትን ልብሶች ክበብ!` & `ለፀሐያማ ቀን የሚሆኑትን ልብሶች ክበብ!`) styled with Ethiopian green/gold/red borders, thermometer + character + weather icon banners, and a **4 × 4 dashed grid of 16 clothing icons** reusing the exact game SVGs.
+  - Toggle between **2 pages (Cold & Sunny)** or **all 6 seasonal pages**, and switch between **ሰላም** and **ዳዊት** before printing/saving as PDF.
 - **Click & Keyboard Controls:** Tap/click cards or press keys **`1`–`9`**, **arrow keys** to move across the `3 × 3` grid, **`Enter`** to advance when complete, and **`R`** to reset.
 - **Habesha-Inspired Layered SVG Wardrobe:** Hand-woven *shemma* cotton textures, geometric *tibeb* diamond borders, traditional fringed *Gabi* and scarf, braided *sefed*-style sun hat, leather sandals, and two switchable characters (**ሰላም** and **ዳዊት**).
 

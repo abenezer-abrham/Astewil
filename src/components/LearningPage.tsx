@@ -12,8 +12,8 @@ export function LearningPage({ onOpenPhase, onOpenPrint }: LearningPageProps) {
     <main className="learning-stack" aria-label="የትምህርት ካርዶች">
       <div className="print-callout-card">
         <div>
-          <h2>የሚቆረጥ የወረቀት ጨዋታ</h2>
-          <p>ለልጆች የሚታተም ስዕላዊ ካርዶችና የልብስ መቁረጫ ወረቀት</p>
+          <h2>የሚታተም መልመጃ ወረቀት</h2>
+          <p>ልጆች የሚስማሙትን ልብሶች በእርሳስ የሚያከብቡበት ስዕላዊ ገጾች</p>
         </div>
         <button type="button" className="action-btn accent" onClick={onOpenPrint}>
           <Printer size={16} />
