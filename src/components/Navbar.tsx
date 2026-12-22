@@ -1,7 +1,7 @@
-import { BookOpen, Gamepad2, Printer } from 'lucide-react';
+import { BookOpen, Gamepad2, PlayCircle, Printer } from 'lucide-react';
 import { AdeyLogo } from './AdeyLogo';
 
-export type AppTab = 'games' | 'learning' | 'print';
+export type AppTab = 'games' | 'learning' | 'video' | 'print';
 
 interface NavbarProps {
   activeTab: AppTab;
@@ -17,7 +17,7 @@ export function Navbar({ activeTab, onChangeTab }: NavbarProps) {
         onClick={() => onChangeTab('games')}
         aria-label="አስተውል"
       >
-        <AdeyLogo size={30} />
+        <AdeyLogo size={28} />
         <span>አስተውል</span>
       </button>
 
@@ -28,7 +28,7 @@ export function Navbar({ activeTab, onChangeTab }: NavbarProps) {
           onClick={() => onChangeTab('games')}
           aria-current={activeTab === 'games' ? 'page' : undefined}
         >
-          <Gamepad2 size={16} />
+          <Gamepad2 size={15} />
           <span>ጨዋታ</span>
         </button>
         <button
@@ -37,8 +37,17 @@ export function Navbar({ activeTab, onChangeTab }: NavbarProps) {
           onClick={() => onChangeTab('learning')}
           aria-current={activeTab === 'learning' ? 'page' : undefined}
         >
-          <BookOpen size={16} />
+          <BookOpen size={15} />
           <span>ትምህርት</span>
+        </button>
+        <button
+          type="button"
+          className={`nav-tab ${activeTab === 'video' ? 'active' : ''}`}
+          onClick={() => onChangeTab('video')}
+          aria-current={activeTab === 'video' ? 'page' : undefined}
+        >
+          <PlayCircle size={15} />
+          <span>ቪዲዮ</span>
         </button>
         <button
           type="button"
@@ -46,7 +55,7 @@ export function Navbar({ activeTab, onChangeTab }: NavbarProps) {
           onClick={() => onChangeTab('print')}
           aria-current={activeTab === 'print' ? 'page' : undefined}
         >
-          <Printer size={16} />
+          <Printer size={15} />
           <span>ማተሚያ</span>
         </button>
       </nav>

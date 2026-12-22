@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Navbar, type AppTab } from './components/Navbar';
 import { ClothingGamePage, type GamePhaseIndex } from './components/ClothingGamePage';
 import { LearningPage } from './components/LearningPage';
+import { VideoPage } from './components/VideoPage';
 import { PrintablePage } from './components/PrintablePage';
 
 export function App() {
@@ -19,7 +20,7 @@ export function App() {
 
   return (
     <div className={`phone-viewport ${tab === 'print' ? 'print-mode' : ''}`}>
-      <div className={`phone-app ${tab === 'print' ? 'wide-print' : ''}`}>
+      <div className={`phone-app ${tab === 'print' ? 'wide-print' : tab === 'video' ? 'wide-video' : ''}`}>
         <Navbar activeTab={tab} onChangeTab={setTab} />
         <div className="tibeb-line no-print" aria-hidden="true" />
 
@@ -41,6 +42,8 @@ export function App() {
             }}
           />
         )}
+
+        {tab === 'video' && <VideoPage onOpenPhase={handleOpenPhase} />}
 
         {tab === 'print' && <PrintablePage />}
       </div>
