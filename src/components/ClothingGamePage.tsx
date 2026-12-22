@@ -3,6 +3,8 @@ import {
   ArrowRight,
   Check,
   CloudRain,
+  Flame,
+  Moon,
   RotateCcw,
   Snowflake,
   Sparkles,
@@ -12,7 +14,8 @@ import {
   Wind,
   X,
 } from 'lucide-react';
-import type { CharacterId, ClothingItemId, WeatherSceneId } from '../types';
+import type { CharacterId, ClothingItemId } from '../types';
+import { PHASES, type GamePhaseDef, type GamePhaseIndex, type PhaseItemDef } from '../data/phases';
 import { EnvironmentScene } from './EnvironmentScene';
 import { CharacterSvg, ClothingThumbnail, type CharacterMood } from './CharacterSvg';
 import { ThermometerWidget } from './ThermometerWidget';
@@ -23,245 +26,7 @@ import {
   playRemoveSound,
 } from '../utils/sound';
 
-export type GamePhaseIndex = 0 | 1 | 2 | 3;
-
-interface PhaseItemDef {
-  id: ClothingItemId;
-  label: string;
-  correct: boolean;
-  goodMsg: string;
-  badMsg?: string;
-}
-
-interface GamePhaseDef {
-  id: string;
-  scene: WeatherSceneId;
-  shortLabel: string;
-  badge: string;
-  tone: 'cold' | 'rain' | 'wind' | 'sunny';
-  tempC: number;
-  baseBottom: ClothingItemId;
-  prompt: string;
-  items: PhaseItemDef[];
-  requiredIds: ClothingItemId[];
-  completeText: string;
-  nextLabel: string;
-}
-
-export const PHASES: GamePhaseDef[] = [
-  {
-    id: 'cold',
-    scene: 'cold-highlands',
-    shortLabel: 'ብርድ',
-    badge: 'ምዕራፍ 1 / 4 · ብርድ',
-    tone: 'cold',
-    tempC: 8,
-    baseBottom: 'pants',
-    prompt: 'አያት፡ ሰላም የኔ ልጅ፣ ውጭ ብርድ ነው! ለሰላም ሞቅ የሚያደርግ ልብስ ምረጥላት።',
-    items: [
-      {
-        id: 'sweater',
-        label: 'ሹራብ',
-        correct: true,
-        goodMsg: 'ጎበዝ! ሹራቡ ሰውነቷን ያሞቃል።',
-      },
-      {
-        id: 'beanie',
-        label: 'ኮፍያ',
-        correct: true,
-        goodMsg: 'ጥሩ ምርጫ! የሱፍ ኮፍያ ራስን ይጠብቃል።',
-      },
-      {
-        id: 'boots',
-        label: 'ቦት',
-        correct: true,
-        goodMsg: 'በጣም ጥሩ! ቦት ጫማ እግርን ያሞቃል።',
-      },
-      {
-        id: 'gabi',
-        label: 'ጋቢ',
-        correct: true,
-        goodMsg: 'ድንቅ! ባሕላዊ ጋቢ ሙቀትን በደንብ ይይዛል።',
-      },
-      {
-        id: 'sandals',
-        label: 'ሳንዳል',
-        correct: false,
-        goodMsg: '',
-        badMsg: 'ሳንዳል ለብርድ አይሆንም — ቦት ጫማ ይሻላል!',
-      },
-      {
-        id: 'sunglasses',
-        label: 'መነጽር',
-        correct: false,
-        goodMsg: '',
-        badMsg: 'ዛሬ ጭጋግ ነው፣ ፀሐይ የለም — ሙቅ ልብስ ምረጥ።',
-      },
-    ],
-    requiredIds: ['sweater', 'beanie', 'boots', 'gabi'],
-    completeText: 'ድንቅ ነው! ሰላም በደንብ ሞቃለች። ወደ ዝናባማው ክረምት እንሂድ!',
-    nextLabel: 'ቀጣይ ምዕራፍ · ዝናባማ ክረምት',
-  },
-  {
-    id: 'rain',
-    scene: 'rainy-kiremt',
-    shortLabel: 'ዝናብ',
-    badge: 'ምዕራፍ 2 / 4 · ዝናብ',
-    tone: 'rain',
-    tempC: 14,
-    baseBottom: 'pants',
-    prompt: 'አያት፡ ክረምቱ ገብቶ እየዘነበ ነው! ሰላም እንዳትርስ የዝናብ ልብስ ምረጥላት።',
-    items: [
-      {
-        id: 'raincoat',
-        label: 'ካፖርት',
-        correct: true,
-        goodMsg: 'ጎበዝ! የዝናብ ካፖርት ውሃን ይከላከላል።',
-      },
-      {
-        id: 'rainboots',
-        label: 'የዝናብ ቦት',
-        correct: true,
-        goodMsg: 'በጣም ጥሩ! በኩሬ ውስጥ እግርን ያደርቃል።',
-      },
-      {
-        id: 'umbrella',
-        label: 'ጃንጥላ',
-        correct: true,
-        goodMsg: 'ትክክል! ጃንጥላ ራስን ከዝናብ ይጠብቃል።',
-      },
-      {
-        id: 'sweater',
-        label: 'ሹራብ',
-        correct: true,
-        goodMsg: 'ድንቅ! ከካፖርት በታች ሹራብ ያሞቃል።',
-      },
-      {
-        id: 'sandals',
-        label: 'ሳንዳል',
-        correct: false,
-        goodMsg: '',
-        badMsg: 'ሳንዳል በዝናብ ኩሬ ወዲያውኑ ይርሳል — የዝናብ ቦት ይሻላል!',
-      },
-      {
-        id: 'sunglasses',
-        label: 'መነጽር',
-        correct: false,
-        goodMsg: '',
-        badMsg: 'ሰማዩ ደመናማ ነው — የፀሐይ መነጽር አያስፈልግም።',
-      },
-    ],
-    requiredIds: ['raincoat', 'rainboots', 'umbrella', 'sweater'],
-    completeText: 'አበጀህ! ሰላም ከዝናብ ተጠብቃ ደርቃለች። ወደ ነፋሻማው በጋ እንሂድ!',
-    nextLabel: 'ቀጣይ ምዕራፍ · ነፋሻማ በጋ',
-  },
-  {
-    id: 'wind',
-    scene: 'breezy-bega',
-    shortLabel: 'ነፋስ',
-    badge: 'ምዕራፍ 3 / 4 · ነፋስ',
-    tone: 'wind',
-    tempC: 16,
-    baseBottom: 'pants',
-    prompt: 'አያት፡ ዛሬ ነፋስና አቧራ አለ! ሰላምን ከነፋስ የሚጠብቅ ልብስ ምረጥላት።',
-    items: [
-      {
-        id: 'longsleeve',
-        label: 'ረጅም ሸሚዝ',
-        correct: true,
-        goodMsg: 'ጎበዝ! ባሕላዊ ረጅም ሸሚዝ እጅን ይከላከላል።',
-      },
-      {
-        id: 'scarf',
-        label: 'ስካርፍ',
-        correct: true,
-        goodMsg: 'በጣም ጥሩ! ስካርፍ አንገትን ከአቧራና ነፋስ ይጠብቃል።',
-      },
-      {
-        id: 'sneakers',
-        label: 'ጫማ',
-        correct: true,
-        goodMsg: 'ትክክል! ዝግ ጫማ አቧራ ወደ እግር እንዳይገባ ያደርጋል።',
-      },
-      {
-        id: 'cap',
-        label: 'ካፕ',
-        correct: true,
-        goodMsg: 'ድንቅ! ካፕ ራስንና ዓይንን ከነፋስ ይጠብቃል።',
-      },
-      {
-        id: 'shorts',
-        label: 'ቁምጣ',
-        correct: false,
-        goodMsg: '',
-        badMsg: 'በጠንካራ ነፋስ ቁምጣ እግርን ያበርዳል — ረጅም ሱሪ ይሻላል።',
-      },
-      {
-        id: 'umbrella',
-        label: 'ጃንጥላ',
-        correct: false,
-        goodMsg: '',
-        badMsg: 'ጠንካራ ነፋስ ጃንጥላን ሊገለብጠው ይችላል!',
-      },
-    ],
-    requiredIds: ['longsleeve', 'scarf', 'sneakers', 'cap'],
-    completeText: 'ድንቅ ስራ! ሰላም ከነፋስና አቧራ ተጠብቃለች። ወደ መጨረሻው ምዕራፍ እንሂድ!',
-    nextLabel: 'ቀጣይ ምዕራፍ · ፀሐያማ ቀን',
-  },
-  {
-    id: 'sunny',
-    scene: 'sunny-neighborhood',
-    shortLabel: 'ፀሐይ',
-    badge: 'ምዕራፍ 4 / 4 · ፀሐይ',
-    tone: 'sunny',
-    tempC: 28,
-    baseBottom: 'shorts',
-    prompt: 'አያት፡ ፀሐዩ ወጣ! ዛሬ ይሞቃል — ለሰላም ቀላልና ከፀሐይ የሚጠብቅ ልብስ ምረጥላት።',
-    items: [
-      {
-        id: 'tshirt',
-        label: 'ቲሸርት',
-        correct: true,
-        goodMsg: 'ጎበዝ! ቀላል የጥጥ ቲሸርት አየር ያስገባል።',
-      },
-      {
-        id: 'sunhat',
-        label: 'ባርኔጣ',
-        correct: true,
-        goodMsg: 'በጣም ጥሩ! ባርኔጣ ፊትን ከፀሐይ ይከላከላል።',
-      },
-      {
-        id: 'sandals',
-        label: 'ሳንዳል',
-        correct: true,
-        goodMsg: 'ትክክል! ሳንዳል እግርን ቀዝቀዝ ያደርጋል።',
-      },
-      {
-        id: 'sunglasses',
-        label: 'መነጽር',
-        correct: true,
-        goodMsg: 'ድንቅ! መነጽር ዓይንን ከደማቅ ፀሐይ ይጠብቃል።',
-      },
-      {
-        id: 'gabi',
-        label: 'ጋቢ',
-        correct: false,
-        goodMsg: '',
-        badMsg: 'በ28°C ፀሐይ ጋቢ በጣም ያሞቃል — ቲሸርት ይሻላል!',
-      },
-      {
-        id: 'beanie',
-        label: 'ኮፍያ',
-        correct: false,
-        goodMsg: '',
-        badMsg: 'የሱፍ ኮፍያ ለብርድ ነው — የፀሐይ ባርኔጣ ምረጥ!',
-      },
-    ],
-    requiredIds: ['tshirt', 'sunhat', 'sandals', 'sunglasses'],
-    completeText: 'አበጀህ! አራቱንም ምዕራፎች በትክክል ጨርሰሃል!',
-    nextLabel: 'ከመጀመሪያው እንደገና ጀምር',
-  },
-];
+export type { GamePhaseIndex };
 
 interface ClothingGamePageProps {
   initialPhase?: GamePhaseIndex;
@@ -273,7 +38,23 @@ function ToneIcon({ tone, size = 13 }: { tone: GamePhaseDef['tone']; size?: numb
   if (tone === 'rain') return <CloudRain size={size} />;
   if (tone === 'wind') return <Wind size={size} />;
   if (tone === 'sunny') return <Sun size={size} />;
+  if (tone === 'hot') return <Flame size={size} />;
+  if (tone === 'dusk') return <Moon size={size} />;
   return <Snowflake size={size} />;
+}
+
+function adaptForDawit(text: string): string {
+  return text
+    .replace(/ሰላምን/g, 'ዳዊትን')
+    .replace(/ሰላም/g, 'ዳዊት')
+    .replace(/ምረጥላት/g, 'ምረጥለት')
+    .replace(/እንዳትርስ/g, 'እንዳይርስ')
+    .replace(/እንድትገባ/g, 'እንዲገባ')
+    .replace(/ሞቃለች/g, 'ሞቋል')
+    .replace(/ደርቃለች/g, 'ደርቋል')
+    .replace(/ተጠብቃለች/g, 'ተጠብቋል')
+    .replace(/ብላለች/g, 'ብሏል')
+    .replace(/ሰውነቷን/g, 'ሰውነቱን');
 }
 
 export function ClothingGamePage({
@@ -298,18 +79,9 @@ export function ClothingGamePage({
   const phase = PHASES[phaseIdx];
   const matchedCount = phase.requiredIds.filter((id) => worn.includes(id)).length;
   const phaseComplete = matchedCount === phase.requiredIds.length;
-  const displayPrompt =
-    character === 'dawit'
-      ? phase.prompt.replace(/ሰላምን/g, 'ዳዊትን').replace(/ሰላም/g, 'ዳዊት').replace(/ምረጥላት/g, 'ምረጥለት')
-      : phase.prompt;
+  const displayPrompt = character === 'dawit' ? adaptForDawit(phase.prompt) : phase.prompt;
   const displayCompleteText =
-    character === 'dawit'
-      ? phase.completeText
-          .replace(/ሰላም/g, 'ዳዊት')
-          .replace(/ሞቃለች/g, 'ሞቋል')
-          .replace(/ደርቃለች/g, 'ደርቋል')
-          .replace(/ተጠብቃለች/g, 'ተጠብቋል')
-      : phase.completeText;
+    character === 'dawit' ? adaptForDawit(phase.completeText) : phase.completeText;
 
   const triggerAnim = (next: 'pop' | 'shiver') => {
     setAnim('none');
@@ -328,13 +100,13 @@ export function ClothingGamePage({
     setWorn([PHASES[nextIdx].baseBottom]);
     setToast(null);
     setAnim('none');
-    setMood(nextIdx === 0 ? 'cold' : 'neutral');
+    setMood(PHASES[nextIdx].tempC <= 10 ? 'cold' : 'neutral');
   };
 
   const handleToggleItem = (itemDef: PhaseItemDef) => {
     if (!itemDef.correct) {
       playGentleWarnSound(soundEnabled);
-      setMood(phase.tone === 'cold' || phase.tone === 'rain' ? 'cold' : 'thinking');
+      setMood(phase.tempC <= 14 ? 'cold' : 'thinking');
       triggerAnim('shiver');
       setWrongFlashId(itemDef.id);
       if (wrongTimerRef.current) window.clearTimeout(wrongTimerRef.current);
@@ -346,7 +118,7 @@ export function ClothingGamePage({
     if (worn.includes(itemDef.id)) {
       setWorn((prev) => prev.filter((id) => id !== itemDef.id));
       playRemoveSound(soundEnabled);
-      setMood(phase.tone === 'cold' ? 'cold' : 'neutral');
+      setMood(phase.tempC <= 10 ? 'cold' : 'neutral');
       setAnim('none');
       setToast({ type: 'neutral', text: `${itemDef.label} ተወልቋል` });
       return;
@@ -362,15 +134,15 @@ export function ClothingGamePage({
       setMood('celebrating');
       setAnim('celebrate');
       setCompletedPhases((prev) => (prev.includes(phaseIdx) ? prev : [...prev, phaseIdx]));
-      setToast({
-        type: 'good',
-        text: displayCompleteText,
-      });
+      setToast({ type: 'good', text: displayCompleteText });
     } else {
       playPositiveSound(soundEnabled);
       setMood('happy');
       triggerAnim('pop');
-      setToast({ type: 'good', text: itemDef.goodMsg });
+      setToast({
+        type: 'good',
+        text: character === 'dawit' ? adaptForDawit(itemDef.goodMsg) : itemDef.goodMsg,
+      });
     }
   };
 
@@ -383,7 +155,7 @@ export function ClothingGamePage({
   useEffect(() => {
     setWorn([PHASES[initialPhase].baseBottom]);
     setPhaseIdx(initialPhase);
-    setMood(initialPhase === 0 ? 'cold' : 'neutral');
+    setMood(PHASES[initialPhase].tempC <= 10 ? 'cold' : 'neutral');
     setToast(null);
     setAnim('none');
   }, [initialPhase]);
@@ -393,7 +165,7 @@ export function ClothingGamePage({
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
 
       const key = e.key.toLowerCase();
-      if (key >= '1' && key <= '6') {
+      if (key >= '1' && key <= '9') {
         const idx = Number(key) - 1;
         const item = phase.items[idx];
         if (item) {
@@ -418,14 +190,15 @@ export function ClothingGamePage({
       }
 
       const activeIdx = btnRefs.current.findIndex((el) => el === document.activeElement);
+      const count = phase.items.length;
       if (['arrowright', 'arrowleft', 'arrowdown', 'arrowup'].includes(key)) {
         e.preventDefault();
         const current = activeIdx === -1 ? 0 : activeIdx;
         let next = current;
-        if (key === 'arrowright') next = (current + 1) % 6;
-        if (key === 'arrowleft') next = (current + 5) % 6;
-        if (key === 'arrowdown') next = (current + 3) % 6;
-        if (key === 'arrowup') next = (current + 3) % 6;
+        if (key === 'arrowright') next = (current + 1) % count;
+        if (key === 'arrowleft') next = (current + count - 1) % count;
+        if (key === 'arrowdown') next = (current + 3) % count;
+        if (key === 'arrowup') next = (current + count - 3) % count;
         btnRefs.current[next]?.focus();
       }
     };
@@ -438,7 +211,7 @@ export function ClothingGamePage({
 
   return (
     <main style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-      {/* Compact 4-Phase Stepper */}
+      {/* Compact 6-Phase Stepper (3 x 2 grid) */}
       <div className="phase-stepper" role="tablist" aria-label="የጨዋታ ምዕራፎች">
         {PHASES.map((p, idx) => {
           const isCurrent = idx === phaseIdx;
@@ -530,7 +303,7 @@ export function ClothingGamePage({
         )}
       </section>
 
-      {/* 3 × 2 Clothing Choice Buttons (Click or Keys 1–6) */}
+      {/* 3 × 3 Clothing Choice Buttons (Click or Keys 1–9) */}
       <section className="clothes-grid" aria-label="የልብስ ምርጫዎች">
         {phase.items.map((item, idx) => {
           const isSelected = worn.includes(item.id);
@@ -589,7 +362,7 @@ export function ClothingGamePage({
         </div>
       ) : (
         <div className="key-hint">
-          ቁልፎችን (1–6) ወይም ቀስቶችን በመጠቀም ይምረጡ · R ዳግም ለማስጀመር
+          ቁልፎችን (1–9) ወይም ቀስቶችን በመጠቀም ይምረጡ · R ዳግም ለማስጀመር
         </div>
       )}
     </main>

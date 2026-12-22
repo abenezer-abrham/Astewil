@@ -4,7 +4,8 @@ export function ThermometerWidget({ tempC }: { tempC: number }) {
   const tubeHeight = 112;
   const fillHeight = Math.round(ratio * tubeHeight);
   const fillY = tubeTop + tubeHeight - fillHeight;
-  const color = tempC <= 14 ? '#2B7BB9' : tempC <= 20 ? '#1F4E3D' : '#D9822B';
+  const color =
+    tempC <= 14 ? '#2B7BB9' : tempC <= 20 ? '#1F4E3D' : tempC <= 30 ? '#D9822B' : '#B84233';
 
   return (
     <svg width="26" height="148" viewBox="0 0 26 154" aria-hidden="true">

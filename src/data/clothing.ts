@@ -198,7 +198,7 @@ export const CLOTHING_ITEMS: Record<ClothingItemId, ClothingItem> = {
     shortDesc: { en: 'Stay hydrated on warm days', am: 'በሞቃት ቀን ውሃ ይጠጡ', om: 'Guyyaa ho’aa bishaan dhugi' },
     warmth: 0,
     minAgeBand: '10-14',
-    thumbViewBox: '240 250 72 95',
+    thumbViewBox: '246 254 52 62',
   },
 };
 

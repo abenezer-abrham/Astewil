@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Navbar, type AppTab } from './components/Navbar';
 import { ClothingGamePage, type GamePhaseIndex } from './components/ClothingGamePage';
 import { LearningPage } from './components/LearningPage';
+import { PrintablePage } from './components/PrintablePage';
 
 export function App() {
   const [tab, setTab] = useState<AppTab>('games');
@@ -17,21 +18,31 @@ export function App() {
   };
 
   return (
-    <div className="phone-viewport">
-      <div className="phone-app">
+    <div className={`phone-viewport ${tab === 'print' ? 'print-mode' : ''}`}>
+      <div className={`phone-app ${tab === 'print' ? 'wide-print' : ''}`}>
         <Navbar activeTab={tab} onChangeTab={setTab} />
-        <div className="tibeb-line" aria-hidden="true" />
+        <div className="tibeb-line no-print" aria-hidden="true" />
 
-        {tab === 'games' ? (
+        {tab === 'games' && (
           <ClothingGamePage
             key={launchKey}
             initialPhase={initialPhase}
             soundEnabled={soundEnabled}
             onToggleSound={() => setSoundEnabled((s) => !s)}
           />
-        ) : (
-          <LearningPage onOpenPhase={handleOpenPhase} />
         )}
+
+        {tab === 'learning' && (
+          <LearningPage
+            onOpenPhase={handleOpenPhase}
+            onOpenPrint={() => {
+              setTab('print');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        )}
+
+        {tab === 'print' && <PrintablePage />}
       </div>
     </div>
   );
