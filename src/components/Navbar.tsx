@@ -1,7 +1,7 @@
-import { BookOpen, Gamepad2, PlayCircle, Printer } from 'lucide-react';
+import { BookOpen, CalendarDays, Gamepad2, PlayCircle, Printer } from 'lucide-react';
 import { AdeyLogo } from './AdeyLogo';
 
-export type AppTab = 'games' | 'learning' | 'video' | 'print';
+export type AppTab = 'games' | 'learning' | 'video' | 'print' | 'plan';
 
 interface NavbarProps {
   activeTab: AppTab;
@@ -57,6 +57,15 @@ export function Navbar({ activeTab, onChangeTab }: NavbarProps) {
         >
           <Printer size={15} />
           <span>ማተሚያ</span>
+        </button>
+        <button
+          type="button"
+          className={`nav-tab ${activeTab === 'plan' ? 'active' : ''}`}
+          onClick={() => onChangeTab('plan')}
+          aria-current={activeTab === 'plan' ? 'page' : undefined}
+        >
+          <CalendarDays size={15} />
+          <span>ዕቅድ</span>
         </button>
       </nav>
     </header>

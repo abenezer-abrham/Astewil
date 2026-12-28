@@ -6,7 +6,7 @@ An Amharic-first, mobile-friendly interactive educational web app helping Ethiop
 https://abenezer-abrham.github.io/Astewil/
 
 ## Features
-- **4 Simple Tabs:** **`ጨዋታ` (Games)**, **`ትምህርት` (Learning)**, **`ቪዲዮ` (Video Lesson)**, and **`ማተሚያ` (Printable Pack)**.
+- **5 Simple Tabs:** **`ጨዋታ` (Games)**, **`ትምህርት` (Learning)**, **`ቪዲዮ` (Video Lesson)**, **`ማተሚያ` (Printable Pack)**, and **`ዕቅድ` (Amharic 3-Month Social Media Content Plan)**.
 - **6 Seasonal Weather Phases (9 clothing cards / `3 × 3` grid each):**
   1. **ብርድ (8°C)** — Cold misty Entoto highlands (`ሹራብ`, `ጋቢ`, `ኮፍያ`, `ስካርፍ`, `ጓንት`, `ቦት`)
   2. **ዝናብ (14°C)** — Rainy *Kiremt* street (`ካፖርት`, `ሹራብ`, `ስካርፍ`, `የዝናብ ቦት`, `ጃንጥላ`)

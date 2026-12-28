@@ -93,6 +93,10 @@ h1, h2, h3, p {
   max-width: 760px;
 }
 
+.phone-app.wide-plan {
+  max-width: 800px;
+}
+
 /* Subtle Ethiopian tibeb hairline */
 .tibeb-line {
   height: 4px;
@@ -108,7 +112,7 @@ h1, h2, h3, p {
   );
 }
 
-/* ---- Top Navigation (4 tabs) ---- */
+/* ---- Top Navigation (5 tabs) ---- */
 .topbar {
   display: flex;
   flex-direction: column;
@@ -137,7 +141,7 @@ h1, h2, h3, p {
 
 .nav-tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 5px;
   width: 100%;
 }
@@ -146,18 +150,28 @@ h1, h2, h3, p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
   min-width: 0;
   min-height: 38px;
   border-radius: 11px;
   border: 1.5px solid var(--border);
   background: var(--cream);
   color: var(--charcoal-muted);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  padding: 6px 6px;
+  padding: 6px 4px;
   white-space: nowrap;
   transition: transform 0.14s ease, background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+@media (max-width: 500px) {
+  .nav-tab {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.7rem;
+    padding: 5px 2px;
+    min-height: 46px;
+  }
 }
 
 .nav-tab:hover {
@@ -1056,88 +1070,72 @@ h1, h2, h3, p {
   }
 }
 
-/* ---- Three-Month Social Media Content Plan ---- */
+/* ---- Three-Month Social Media Content Plan (Amharic) ---- */
 .social-plan-wrap {
   width: 100%;
-  max-width: 780px;
 }
 
 .social-plan-card {
-  background: #f9f5ec;
+  background: #fffefa;
   border-radius: 16px;
   overflow: hidden;
-  border: 1.5px solid rgba(35, 38, 36, 0.14);
+  border: 1.5px solid rgba(35, 38, 36, 0.13);
   box-shadow: var(--shadow-md);
   color: #242624;
 }
 
-.sp-ethio-border {
-  height: 14px;
-  width: 100%;
-  background: repeating-linear-gradient(
-    90deg,
-    #1f8f4e 0 22px,
-    #f2c429 22px 44px,
-    #dc3b2f 44px 66px
-  );
-}
-
 .sp-inner {
-  padding: 28px 34px 32px;
+  padding: 34px 40px 38px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
+}
+
+.sp-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .sp-header h1 {
-  font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+  font-size: clamp(1.5rem, 3.2vw, 2.1rem);
   font-weight: 800;
-  color: #a13a26;
-  line-height: 1.18;
+  color: #c25934;
+  line-height: 1.24;
 }
 
 .sp-project {
-  margin-top: 6px;
   font-size: 1rem;
   color: #242624;
 }
 
 .sp-meta {
-  margin-top: 3px;
-  font-size: 0.84rem;
-  color: #5b605c;
+  font-size: 0.88rem;
+  color: #4f5450;
 }
 
-.sp-callout {
-  background: #9f3825;
-  color: #fffdf8;
-  font-size: 0.94rem;
-  font-weight: 700;
-  line-height: 1.48;
-  padding: 14px 18px;
-  border-radius: 6px;
-}
-
-.sp-callout-end {
-  text-align: center;
-  margin-top: 4px;
+.sp-lead {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #2b2e2c;
+  margin-top: 2px;
 }
 
 .sp-section {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
 }
 
 .sp-section h2 {
   font-size: 1.18rem;
   font-weight: 800;
-  color: #a13a26;
+  color: #c25934;
   margin-top: 4px;
 }
 
 .sp-section h3 {
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   font-weight: 800;
   color: #1f2220;
   margin-top: 8px;
@@ -1145,18 +1143,18 @@ h1, h2, h3, p {
 
 .sp-section p,
 .sp-section li {
-  font-size: 0.88rem;
-  line-height: 1.55;
+  font-size: 0.9rem;
+  line-height: 1.62;
   color: #2c2f2d;
 }
 
 .sp-section ul,
 .sp-section ol {
   margin: 0;
-  padding-left: 20px;
+  padding-left: 22px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .sp-note {
@@ -1166,40 +1164,44 @@ h1, h2, h3, p {
 .sp-table-wrap {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid #d4d8d2;
+  border: 1px solid #d7cfc2;
   border-radius: 4px;
 }
 
 .sp-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.84rem;
-  background: #fbfaf5;
+  font-size: 0.86rem;
+  background: #ffffff;
 }
 
 .sp-table th {
-  background: #dfe7ef;
-  color: #1f2422;
+  background: #f2e2ce;
+  color: #242624;
   font-weight: 800;
   text-align: left;
-  padding: 9px 11px;
-  border-bottom: 1px solid #cfd6d2;
+  padding: 9px 12px;
+  border-bottom: 1px solid #d7cfc2;
+  border-right: 1px solid #e4dbcd;
+}
+
+.sp-table th:last-child,
+.sp-table td:last-child {
+  border-right: none;
 }
 
 .sp-table td {
-  padding: 8px 11px;
-  border-top: 1px solid #e1e4de;
+  padding: 9px 12px;
+  border-top: 1px solid #e3ddd2;
+  border-right: 1px solid #eae4da;
   vertical-align: top;
+  line-height: 1.5;
   color: #2b2e2c;
-}
-
-.sp-table tbody tr:nth-child(even) td {
-  background: #f3f0e7;
 }
 
 .sp-table-weeks th:first-child,
 .sp-table-weeks td:first-child {
-  width: 64px;
+  width: 72px;
   font-weight: 700;
 }
 
@@ -1207,25 +1209,41 @@ h1, h2, h3, p {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-size: 0.82rem;
-  color: #3a3f3c;
-  padding: 4px 2px 6px;
+  font-size: 0.88rem;
+  color: #2c2f2d;
+  padding: 2px 2px 6px;
 }
 
 .sp-caption-am {
-  font-weight: 600;
-  color: #1f2321;
+  font-weight: 500;
+  color: #232624;
+  padding-left: 16px;
+}
+
+.sp-closing {
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid #e6dfd3;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #1f2220;
+  line-height: 1.55;
 }
 
 @media (max-width: 600px) {
   .sp-inner {
-    padding: 20px 16px 24px;
+    padding: 22px 16px 26px;
+    gap: 16px;
   }
 
   .sp-table th,
   .sp-table td {
     padding: 7px 8px;
-    font-size: 0.78rem;
+    font-size: 0.8rem;
+  }
+
+  .sp-caption-am {
+    padding-left: 8px;
   }
 }
 

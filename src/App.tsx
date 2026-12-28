@@ -19,10 +19,24 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleChangeTab = (next: AppTab) => {
+    setTab(next);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const widthClass =
+    tab === 'print'
+      ? 'wide-print'
+      : tab === 'video'
+        ? 'wide-video'
+        : tab === 'plan'
+          ? 'wide-plan'
+          : '';
+
   return (
     <div className={`phone-viewport ${tab === 'print' ? 'print-mode' : ''}`}>
-      <div className={`phone-app ${tab === 'print' ? 'wide-print' : tab === 'video' ? 'wide-video' : ''}`}>
-        <Navbar activeTab={tab} onChangeTab={setTab} />
+      <div className={`phone-app ${widthClass}`}>
+        <Navbar activeTab={tab} onChangeTab={handleChangeTab} />
         <div className="tibeb-line no-print" aria-hidden="true" />
 
         {tab === 'games' && (
@@ -37,19 +51,16 @@ export function App() {
         {tab === 'learning' && (
           <LearningPage
             onOpenPhase={handleOpenPhase}
-            onOpenPrint={() => {
-              setTab('print');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            onOpenPrint={() => handleChangeTab('print')}
           />
         )}
 
         {tab === 'video' && <VideoPage onOpenPhase={handleOpenPhase} />}
 
         {tab === 'print' && <PrintablePage />}
-      </div>
 
-      {tab !== 'print' && <SocialMediaPlan />}
+        {tab === 'plan' && <SocialMediaPlan />}
+      </div>
     </div>
   );
 }
